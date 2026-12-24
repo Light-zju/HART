@@ -6,9 +6,9 @@ Ten minutes of static temperature and rate observations initialize the current r
 After that, each new **10 s temperature mean** produces a drift estimate in **°/h**.
 Subtract it from the measured angular rate for that interval.
 
-![HART calibration bank, static initialization and online compensation](assets/fig2-workflow.png)
+![HART calibration bank, static initialization and online compensation](assets/fig1-workflow.png)
 
-*Fig. 2. The first 600 s determine the query key, retrieval weights and latent adjustments.
+*Fig. 1. The first 600 s determine the query key, retrieval weights and latent adjustments.
 The response evolves as new temperatures arrive.*
 
 ## Try the checkpoint
@@ -77,9 +77,9 @@ scaled by `K / (K + 24)`, then combines these responses with the retrieval weigh
 The default normalization uses three distinct calibrations near the minimum,
 median and maximum initial temperature. Pass `scale_indices` to specify them.
 
-![Thermal kernels, convolution and multiscale readout](assets/fig3-operator.png)
+![Thermal kernels, convolution and multiscale readout](assets/fig2-operator.png)
 
-*Fig. 3. Sixteen device-conditioned kernels track the thermal response.
+*Fig. 2. Sixteen device-conditioned kernels track the thermal response.
 The multiscale readout uses the latest eight samples.*
 
 ## Train and evaluate
@@ -137,9 +137,9 @@ All error values below are in **10⁻³ °/h**. Each device has equal macro weig
 | TimeXerMS | 10.691 | 11.120 | 7.370 | 7.922 | 3.025 | 2.711 | 7.140 |
 | **HART** | 9.308 | **10.351** | **7.063** | **7.751** | **2.745** | **2.519** | **6.623** |
 
-![Device-wise MAE and RMSE relative to the best baseline](assets/fig6-errors.png)
+![Device-wise MAE and RMSE relative to the best baseline](assets/fig3-errors.png)
 
-*Fig. 6. Cells show absolute errors. Colour shows the ratio to the lowest
+*Fig. 3. Cells show absolute errors. Colour shows the ratio to the lowest
 baseline error for each device and metric.*
 
 **Repeatability · separate six-run experiment** — mean ± sample standard deviation.
